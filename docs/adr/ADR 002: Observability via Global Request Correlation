@@ -1,0 +1,17 @@
+Status: Accepted
+
+Date: 2026-03-06
+
+Context: In an AI-driven system, debugging "why" an LLM gave a specific answer is difficult. We need a way to link a user's API request to the specific database logs, embedding calls, and LLM prompts.
+
+Decision: Implement a mandatory X-Request-ID lifecycle:
+
+Middleware: Generate a UUID v4 for every incoming request.
+
+Propagation: Attach this ID to the Express req object and return it in the Response Header.
+
+Logging: Every log entry (Console/Winston) must include this requestId.
+
+Consequences: * Positive: 100% traceability for QA audits and production debugging. Enables "Log-Header Sync" automated testing.
+
+Negative: Small overhead in middleware processing and log storage size.

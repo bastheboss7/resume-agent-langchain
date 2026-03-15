@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#f8fafc"/>
+  <text x="40" y="50" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Sprint 3 Live Test Console - Single Page Layout</text>
+
+  <rect x="40" y="90" width="250" height="600" rx="8" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="60" y="125" font-family="Arial" font-size="20" font-weight="700" fill="#1e293b">1. Scenario Selector</text>
+  <text x="60" y="165" font-family="Arial" font-size="16" fill="#334155">• Top-fit shortlist</text>
+  <text x="60" y="195" font-family="Arial" font-size="16" fill="#334155">• Skill synonym recall</text>
+  <text x="60" y="225" font-family="Arial" font-size="16" fill="#334155">• Fallback resilience</text>
+
+  <rect x="320" y="90" width="840" height="120" rx="8" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="345" y="130" font-family="Arial" font-size="20" font-weight="700" fill="#1e3a8a">2. Input Panel</text>
+  <text x="345" y="165" font-family="Arial" font-size="16" fill="#1e40af">Query fields, topK, Run Scenario button</text>
+
+  <rect x="320" y="230" width="540" height="300" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="345" y="270" font-family="Arial" font-size="20" font-weight="700" fill="#166534">3. Result Panel</text>
+  <text x="345" y="305" font-family="Arial" font-size="16" fill="#166534">Ranked candidate cards + verdict</text>
+
+  <rect x="880" y="230" width="280" height="300" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="900" y="270" font-family="Arial" font-size="20" font-weight="700" fill="#92400e">4. Resilience Panel</text>
+  <text x="900" y="305" font-family="Arial" font-size="16" fill="#92400e">degraded flag</text>
+  <text x="900" y="335" font-family="Arial" font-size="16" fill="#92400e">fallbacks list</text>
+  <text x="900" y="365" font-family="Arial" font-size="16" fill="#92400e">componentStatus</text>
+
+  <rect x="320" y="550" width="840" height="140" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="345" y="590" font-family="Arial" font-size="20" font-weight="700" fill="#991b1b">5. Evidence Panel</text>
+  <text x="345" y="625" font-family="Arial" font-size="16" fill="#991b1b">Screenshot checklist • Reviewer notes • Timestamp</text>
+
+  <text x="40" y="730" font-family="Arial" font-size="14" fill="#334155">Figure UI-1: Reference layout for Sprint 3 review discussions</text>
+</svg>

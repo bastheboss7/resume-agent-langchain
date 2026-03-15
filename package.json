@@ -1,0 +1,45 @@
+{
+  "name": "resume-agent-langchain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "dev": "concurrently -n server,browser \"npm:dev:server\" \"npm:dev:browser\"",
+    "dev:server": "tsx watch src/server.ts",
+    "dev:browser": "wait-on http://localhost:3000 && open -a \"Google Chrome\" http://localhost:3000",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "jest --runInBand --testPathIgnorePatterns tests/integration/live",
+    "test:coverage": "jest --coverage --runInBand --testPathIgnorePatterns tests/integration/live",
+    "test:report": "jest --runInBand --testPathIgnorePatterns tests/integration/live",
+    "test:live": "jest --runInBand tests/integration/live/s2-live.integration.test.ts tests/integration/live/s3-live.integration.test.ts",
+    "test:live:s2": "jest --runInBand tests/integration/live/s2-live.integration.test.ts",
+    "test:live:s3": "jest --runInBand tests/integration/live/s3-live.integration.test.ts",
+    "test:live:report": "jest --runInBand tests/integration/live/s2-live.integration.test.ts tests/integration/live/s3-live.integration.test.ts"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.1.32",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongodb": "^6.16.0",
+    "uuid": "^11.1.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.1",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.13.11",
+    "@types/supertest": "^6.0.3",
+    "concurrently": "^9.1.2",
+    "jest": "^29.7.0",
+    "jest-html-reporters": "^3.1.7",
+    "jest-spec-reporter": "^1.0.2",
+    "supertest": "^7.0.0",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "wait-on": "^8.0.1"
+  }
+}

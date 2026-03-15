@@ -1,0 +1,15 @@
+Status: Accepted
+
+Date: 2026-03-06
+
+Context: Standard keyword search (BM25) fails to capture intent (e.g., searching "Cloud Expert" doesn't find "Azure Specialist"). Conversely, pure Vector search can sometimes "hallucinate" relevance and miss specific, critical technical acronyms like "C#" or "CI/CD" because they are mathematically similar to other terms.
+
+Decision: We will implement a Hybrid Search Strategy.
+
+Retrieval: Use MongoDB Atlas to perform parallel BM25 (Text) and Vector (Semantic) queries.
+
+Merging: Combine results using Reciprocal Rank Fusion (RRF) before passing to the LLM.
+
+Consequences: * Positive: Higher precision for technical terms and higher recall for conceptual matches.
+
+Negative: Increased query complexity and the need for a "Weighting" strategy in the Service layer.

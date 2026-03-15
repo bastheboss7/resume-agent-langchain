@@ -1,0 +1,12 @@
+Status: Accepted
+
+Date: 2026-03-06
+
+Context: We require a high-performance embedding model (1024D+) and a fast LLM for re-ranking. Factors include UK market latency, cost-per-token, and rate limits.
+
+Decision: 1. Embeddings: Use Mistral-Embed (via API). It provides a high-density vector space optimized for retrieval.
+2. Re-ranking: Use Groq (Llama-3-70b). Groq’s LPU (Language Processing Unit) offers the lowest latency for the final "Reasoning" step.
+
+Consequences: * Positive: Near-instant re-ranking (sub-1s) and high-quality semantic matching.
+
+Negative: Dependency on two different API providers. Requires Graceful Degradation logic (if LLM fails, return raw search results).

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="#f8fafc"/>
+  <text x="40" y="50" font-family="Arial" font-size="28" font-weight="700" fill="#0f172a">UI-MS3-001 Top-fit Shortlist - Expected Review View</text>
+
+  <rect x="40" y="90" width="1120" height="70" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="60" y="135" font-family="Arial" font-size="20" fill="#1d4ed8">Scenario: Top-fit shortlist | Query: "senior node engineer" | TopK: 3</text>
+
+  <rect x="40" y="190" width="1120" height="420" rx="8" fill="#ecfeff" stroke="#0891b2"/>
+  <text x="60" y="230" font-family="Arial" font-size="20" font-weight="700" fill="#0e7490">Ranked Results</text>
+
+  <rect x="70" y="255" width="1060" height="90" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="90" y="310" font-family="Arial" font-size="18" fill="#334155">#1 Senior Node.js Engineer - score high, strong role match</text>
+
+  <rect x="70" y="360" width="1060" height="90" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="90" y="415" font-family="Arial" font-size="18" fill="#334155">#2 Backend Platform Engineer - score medium-high</text>
+
+  <rect x="70" y="465" width="1060" height="90" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="90" y="520" font-family="Arial" font-size="18" fill="#334155">#3 ML Engineer with backend exposure - score medium</text>
+
+  <text x="40" y="655" font-family="Arial" font-size="14" fill="#334155">Figure UI-2: Use this as visual reference for top-fit shortlist pass/fail evaluation</text>
+</svg>

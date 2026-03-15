@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sprint 3 Live Test Console</title>
+    <style>
+      :root {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        color: #0f172a;
+        background: #f8fafc;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 16px;
+        max-width: 1220px;
+        margin: 0 auto;
+      }
+      .panel {
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        background: #ffffff;
+        padding: 14px;
+      }
+      .scenario-panel {
+        background: #e2e8f0;
+      }
+      .input-panel {
+        background: #dbeafe;
+      }
+      .result-panel {
+        background: #dcfce7;
+      }
+      .resilience-panel {
+        background: #fef3c7;
+      }
+      .evidence-panel {
+        background: #fee2e2;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+      }
+      h2 {
+        margin: 0 0 10px;
+        font-size: 17px;
+      }
+      p {
+        margin: 0 0 12px;
+        color: #334155;
+        font-size: 14px;
+      }
+      label {
+        display: block;
+        margin: 8px 0;
+        font-size: 14px;
+      }
+      input[type='text'],
+      input[type='number'],
+      textarea,
+      select {
+        width: 100%;
+        border: 1px solid #94a3b8;
+        border-radius: 8px;
+        padding: 9px;
+        background: #ffffff;
+      }
+      textarea {
+        min-height: 90px;
+        resize: vertical;
+      }
+      .main-grid {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 16px;
+      }
+      .input-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 120px 170px;
+        gap: 10px;
+      }
+      .input-grid > div {
+        min-width: 0;
+      }
+      .stack {
+        display: grid;
+        gap: 16px;
+      }
+      .cards {
+        display: grid;
+        gap: 8px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #94a3b8;
+        border-radius: 8px;
+        padding: 10px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .badge {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .badge.pass {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .badge.fail {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .badge.review {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      button {
+        border: 1px solid #0f172a;
+        background: #0f172a;
+        color: #ffffff;
+        border-radius: 8px;
+        padding: 8px 10px;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .meta {
+        margin-top: 10px;
+        font-size: 13px;
+      }
+      .refs {
+        margin-top: 8px;
+      }
+      .refs img {
+        width: 100%;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        margin-top: 8px;
+      }
+      .comparison {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        border-radius: 8px;
+        padding: 10px;
+        overflow: auto;
+        max-height: 220px;
+      }
+      @media (max-width: 1020px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .main-grid {
+          grid-template-columns: 1fr;
+        }
+        .input-grid {
+          grid-template-columns: 1fr;
+        }
+        .comparison {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Sprint 3 Live Test Console</h1>
+    <p>Single-page UI for MS3-1, MS3-2, and MS3-3 manual smoke scenarios.</p>
+
+    <div class="layout">
+      <aside class="panel scenario-panel">
+        <h2>1. Scenario Selector</h2>
+        <label><input type="radio" name="scenario" value="topFit" checked /> Top-fit shortlist (MS3-1)</label>
+        <label><input type="radio" name="scenario" value="synonymRecall" /> Skill synonym recall (MS3-2)</label>
+        <label><input type="radio" name="scenario" value="fallback" /> Fallback resilience (MS3-3)</label>
+        <div class="refs">
+          <small>Reference Layout (UI-1)</small>
+          <img src="/docs/images/ui-live-test-console-layout.svg" alt="UI-1 layout reference" />
+        </div>
+      </aside>
+
+      <section class="stack">
+        <div class="panel input-panel">
+          <h2>2. Input Panel</h2>
+          <div class="input-grid">
+            <div>
+              <label for="queryA">Query A</label>
+              <input id="queryA" type="text" />
+            </div>
+            <div>
+              <label for="queryB">Query B (MS3-2 only)</label>
+              <input id="queryB" type="text" />
+            </div>
+            <div>
+              <label for="topK">topK</label>
+              <input id="topK" type="number" min="1" max="20" />
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button id="runScenario">Run Scenario</button>
+            </div>
+          </div>
+          <div id="runMeta" class="meta">Ready.</div>
+        </div>
+
+        <div class="main-grid">
+          <div class="stack">
+            <div class="panel result-panel">
+              <h2>3. Result Panel</h2>
+              <div class="row">
+                <strong id="resultTitle">No run yet</strong>
+                <span id="scenarioVerdict" class="badge review">Needs Review</span>
+              </div>
+              <p id="verdictReason">Run a scenario to evaluate pass/fail criteria.</p>
+              <div id="resultArea" class="cards"></div>
+              <details>
+                <summary>Raw response payload</summary>
+                <pre id="rawResponse">{}</pre>
+              </details>
+            </div>
+
+            <div class="panel evidence-panel">
+              <h2>5. Evidence Panel</h2>
+              <label><input id="evidenceScreenshot" type="checkbox" /> Screenshot captured</label>
+              <label><input id="evidenceFigure" type="checkbox" /> Aligned to reference figure</label>
+              <label>Reviewer verdict
+                <select id="reviewerVerdict">
+                  <option>Pass</option>
+                  <option>Fail</option>
+                  <option>Needs Review</option>
+                </select>
+              </label>
+              <label>Reviewer notes
+                <textarea id="reviewerNotes" placeholder="Add evidence notes for sign-off"></textarea>
+              </label>
+              <div><strong>Last run timestamp:</strong> <span id="runTimestamp">n/a</span></div>
+            </div>
+          </div>
+
+          <aside class="panel resilience-panel">
+            <h2>4. Resilience Panel</h2>
+            <p><strong>degraded:</strong> <span id="degradedValue">n/a</span></p>
+            <p><strong>fallbacks:</strong> <span id="fallbacksValue">n/a</span></p>
+            <p><strong>componentStatus:</strong></p>
+            <ul>
+              <li>bm25: <span id="bm25Status">n/a</span></li>
+              <li>vector: <span id="vectorStatus">n/a</span></li>
+              <li>rerank: <span id="rerankStatus">n/a</span></li>
+            </ul>
+            <div class="refs">
+              <small id="scenarioRefTitle">Scenario reference</small>
+              <img id="scenarioRefImage" src="/docs/images/ui-scenario-top-fit-shortlist.svg" alt="Scenario reference" />
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const defaults = {
+        topFit: {
+          queryA: 'senior qa automation engineer selenium testng cucumber',
+          queryB: '',
+          topK: 3,
+          refTitle: 'UI-2 Top-fit shortlist reference',
+          refImage: '/docs/images/ui-scenario-top-fit-shortlist.svg',
+        },
+        synonymRecall: {
+          queryA: 'qa automation engineer selenium',
+          queryB: 'software test engineer web automation',
+          topK: 5,
+          refTitle: 'UI-3 Skill synonym recall reference',
+          refImage: '/docs/images/ui-scenario-skill-synonym-recall.svg',
+        },
+        fallback: {
+          queryA: 'api automation tester postman rest assured',
+          queryB: '',
+          topK: 3,
+          refTitle: 'UI-4 Fallback resilience reference',
+          refImage: '/docs/images/ui-scenario-fallback-resilience.svg',
+        },
+      };
+
+      const qaKeywords = ['qa', 'quality', 'test', 'testing', 'automation', 'sdet', 'selenium'];
+
+      const runButton = document.getElementById('runScenario');
+      const queryAInput = document.getElementById('queryA');
+      const queryBInput = document.getElementById('queryB');
+      const topKInput = document.getElementById('topK');
+      const runMeta = document.getElementById('runMeta');
+      const resultTitle = document.getElementById('resultTitle');
+      const scenarioVerdict = document.getElementById('scenarioVerdict');
+      const verdictReason = document.getElementById('verdictReason');
+      const resultArea = document.getElementById('resultArea');
+      const rawResponse = document.getElementById('rawResponse');
+      const degradedValue = document.getElementById('degradedValue');
+      const fallbacksValue = document.getElementById('fallbacksValue');
+      const bm25Status = document.getElementById('bm25Status');
+      const vectorStatus = document.getElementById('vectorStatus');
+      const rerankStatus = document.getElementById('rerankStatus');
+      const runTimestamp = document.getElementById('runTimestamp');
+      const scenarioRefTitle = document.getElementById('scenarioRefTitle');
+      const scenarioRefImage = document.getElementById('scenarioRefImage');
+      const reviewerVerdict = document.getElementById('reviewerVerdict');
+
+      function setVerdict(value, reason) {
+        scenarioVerdict.textContent = value;
+        scenarioVerdict.className = 'badge';
+        if (value === 'Pass') {
+          scenarioVerdict.classList.add('pass');
+        } else if (value === 'Fail') {
+          scenarioVerdict.classList.add('fail');
+        } else {
+          scenarioVerdict.classList.add('review');
+        }
+        verdictReason.textContent = reason;
+      }
+
+      function getScenario() {
+        return document.querySelector('input[name="scenario"]:checked').value;
+      }
+
+      function applyScenarioDefaults() {
+        const scenario = getScenario();
+        const preset = defaults[scenario];
+        queryAInput.value = preset.queryA;
+        queryBInput.value = preset.queryB;
+        topKInput.value = String(preset.topK);
+        queryBInput.disabled = scenario !== 'synonymRecall';
+        scenarioRefTitle.textContent = preset.refTitle;
+        scenarioRefImage.src = preset.refImage;
+      }
+
+      function renderCandidateCard(candidate, index) {
+        return `
+          <div class="card">
+            <div class="row"><strong>#${index + 1} ${candidate.name}</strong><span>${candidate.score}</span></div>
+            <div>${candidate.title}</div>
+            <small>${candidate.id}</small>
+          </div>
+        `;
+      }
+
+      function updateResilience(payload) {
+        degradedValue.textContent = String(payload?.degraded ?? 'n/a');
+        const fallbackList = Array.isArray(payload?.fallbacks) ? payload.fallbacks : [];
+        fallbacksValue.textContent = fallbackList.length ? fallbackList.join(', ') : 'none';
+        bm25Status.textContent = payload?.componentStatus?.bm25 ?? 'n/a';
+        vectorStatus.textContent = payload?.componentStatus?.vector ?? 'n/a';
+        rerankStatus.textContent = payload?.componentStatus?.rerank ?? 'n/a';
+      }
+
+      async function postJson(path, body) {
+        const response = await fetch(path, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const data = await response.json();
+        return { response, data };
+      }
+
+      function qaMatchCount(candidates) {
+        return candidates
+          .slice(0, 3)
+          .filter((candidate) => {
+            const haystack = `${candidate.title} ${candidate.name}`.toLowerCase();
+            return qaKeywords.some((keyword) => haystack.includes(keyword));
+          }).length;
+      }
+
+      function sharedIds(a, b) {
+        const idsA = new Set(a.map((candidate) => candidate.id));
+        return b.filter((candidate) => idsA.has(candidate.id)).map((candidate) => candidate.id);
+      }
+
+      async function runTopFit(query, topK) {
+        const { response, data } = await postJson('/v1/search', { query, topK });
+        resultTitle.textContent = 'MS3-1 Top-fit shortlist';
+        updateResilience(data);
+        rawResponse.textContent = JSON.stringify(data, null, 2);
+        resultArea.innerHTML = (data.candidates || []).map(renderCandidateCard).join('');
+
+        const strongMatches = qaMatchCount(data.candidates || []);
+        if (response.ok && strongMatches >= 2) {
+          setVerdict('Pass', `Business rule met: ${strongMatches}/3 strong QA automation matches.`);
+        } else if (response.ok) {
+          setVerdict('Needs Review', `Only ${strongMatches}/3 strong QA automation matches.`);
+        } else {
+          setVerdict('Fail', 'API call failed for top-fit shortlist scenario.');
+        }
+      }
+
+      async function runSynonym(queryA, queryB, topK) {
+        const [first, second] = await Promise.all([
+          postJson('/v1/search', { query: queryA, topK }),
+          postJson('/v1/search', { query: queryB, topK }),
+        ]);
+
+        resultTitle.textContent = 'MS3-2 Skill synonym recall';
+        updateResilience(second.data);
+        rawResponse.textContent = JSON.stringify({ queryA: first.data, queryB: second.data }, null, 2);
+
+        const listA = first.data.candidates || [];
+        const listB = second.data.candidates || [];
+        const overlap = sharedIds(listA, listB);
+        resultArea.innerHTML = `
+          <div class="comparison">
+            <div>
+              <strong>Query A Results</strong>
+              <div class="cards">${listA.map(renderCandidateCard).join('')}</div>
+            </div>
+            <div>
+              <strong>Query B Results</strong>
+              <div class="cards">${listB.map(renderCandidateCard).join('')}</div>
+            </div>
+          </div>
+          <p><strong>Top-${topK} overlap IDs:</strong> ${overlap.length ? overlap.join(', ') : 'none'}</p>
+        `;
+
+        if (first.response.ok && second.response.ok && overlap.length >= 2) {
+          setVerdict('Pass', `Business rule met: overlap is ${overlap.length} (>= 2).`);
+        } else if (first.response.ok && second.response.ok) {
+          setVerdict('Needs Review', `Overlap is ${overlap.length}; reviewer semantic check required.`);
+        } else {
+          setVerdict('Fail', 'One or both synonym scenario API calls failed.');
+        }
+      }
+
+      async function runFallback(query, topK) {
+        const { response, data } = await postJson('/v1/search', {
+          query,
+          topK,
+          forceRerankFailure: true,
+        });
+
+        resultTitle.textContent = 'MS3-3 Fallback resilience';
+        updateResilience(data);
+        rawResponse.textContent = JSON.stringify(data, null, 2);
+        resultArea.innerHTML = (data.candidates || []).map(renderCandidateCard).join('');
+
+        const isDegraded = data?.degraded === true;
+        const hasFallback = Array.isArray(data?.fallbacks) && data.fallbacks.includes('rerank');
+        const rerankFailed = data?.componentStatus?.rerank === 'failed';
+
+        if (response.ok && isDegraded && hasFallback && rerankFailed) {
+          setVerdict('Pass', 'Business rule met: degraded mode and rerank fallback are explicit and usable.');
+        } else if (response.ok) {
+          setVerdict('Fail', 'Degraded metadata contract not satisfied for fallback scenario.');
+        } else {
+          setVerdict('Fail', 'API call failed for fallback resilience scenario.');
+        }
+      }
+
+      async function runScenario() {
+        const scenario = getScenario();
+        const queryA = queryAInput.value.trim();
+        const queryB = queryBInput.value.trim();
+        const topK = Number(topKInput.value);
+
+        if (!queryA) {
+          setVerdict('Fail', 'Query A is required.');
+          return;
+        }
+
+        if (!Number.isInteger(topK) || topK < 1 || topK > 20) {
+          setVerdict('Fail', 'topK must be an integer between 1 and 20.');
+          return;
+        }
+
+        runButton.disabled = true;
+        runMeta.textContent = `Running ${scenario}...`;
+
+        try {
+          if (scenario === 'topFit') {
+            await runTopFit(queryA, topK);
+          } else if (scenario === 'synonymRecall') {
+            if (!queryB) {
+              setVerdict('Fail', 'Query B is required for synonym recall scenario.');
+              return;
+            }
+            await runSynonym(queryA, queryB, topK);
+          } else {
+            await runFallback(queryA, topK);
+          }
+
+          const now = new Date().toISOString();
+          runTimestamp.textContent = now;
+          runMeta.textContent = `Completed ${scenario} at ${now}`;
+          reviewerVerdict.value = scenarioVerdict.textContent;
+        } catch (error) {
+          setVerdict('Fail', `Unexpected error: ${error.message}`);
+          runMeta.textContent = 'Scenario run failed.';
+        } finally {
+          runButton.disabled = false;
+        }
+      }
+
+      document.querySelectorAll('input[name="scenario"]').forEach((node) => {
+        node.addEventListener('change', applyScenarioDefaults);
+      });
+      runButton.addEventListener('click', runScenario);
+
+      applyScenarioDefaults();
+    </script>
+  </body>
+</html>

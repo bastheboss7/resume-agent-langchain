@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="title desc">
+  <title id="title">Legacy vs LangChain Orchestration Architecture</title>
+  <desc id="desc">Side-by-side architecture comparison showing legacy service-centric orchestration and LangChain-adopting orchestration model.</desc>
+  <defs>
+    <style>
+      .title { font: 700 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; fill: #111827; }
+      .subtitle { font: 600 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; fill: #1f2937; }
+      .label { font: 600 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; fill: #111827; }
+      .small { font: 500 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; fill: #374151; }
+      .panel { fill: #f9fafb; stroke: #d1d5db; stroke-width: 2; rx: 14; }
+      .box { fill: #ffffff; stroke: #9ca3af; stroke-width: 2; rx: 10; }
+      .api { fill: #eff6ff; stroke: #3b82f6; }
+      .orch { fill: #ecfeff; stroke: #06b6d4; }
+      .repo { fill: #f0fdf4; stroke: #22c55e; }
+      .prov { fill: #fff7ed; stroke: #f97316; }
+      .gov { fill: #f5f3ff; stroke: #8b5cf6; }
+      .arrow { stroke: #374151; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 7 6; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#374151" />
+    </marker>
+  </defs>
+
+  <text x="800" y="44" text-anchor="middle" class="title">Architecture Evolution: Legacy vs LangChain-Adopting Orchestration</text>
+
+  <rect x="40" y="80" width="740" height="700" class="panel" />
+  <text x="410" y="116" text-anchor="middle" class="subtitle">Legacy Service-Centric Orchestration</text>
+
+  <rect x="85" y="165" width="145" height="56" class="box" />
+  <text x="157" y="198" text-anchor="middle" class="label">Client</text>
+
+  <rect x="280" y="165" width="170" height="56" class="box api" />
+  <text x="365" y="198" text-anchor="middle" class="label">Express Routes</text>
+
+  <rect x="505" y="145" width="230" height="96" class="box orch" />
+  <text x="620" y="176" text-anchor="middle" class="label">SearchService</text>
+  <text x="620" y="197" text-anchor="middle" class="small">embedding + retrieval + fusion</text>
+  <text x="620" y="216" text-anchor="middle" class="small">rerank + summarize</text>
+
+  <rect x="505" y="300" width="230" height="72" class="box repo" />
+  <text x="620" y="333" text-anchor="middle" class="label">MongoDB Atlas</text>
+
+  <rect x="505" y="410" width="230" height="72" class="box prov" />
+  <text x="620" y="442" text-anchor="middle" class="label">Mistral / Groq Calls</text>
+
+  <rect x="250" y="535" width="300" height="90" class="box gov" />
+  <text x="400" y="565" text-anchor="middle" class="label">Middleware</text>
+  <text x="400" y="586" text-anchor="middle" class="small">requestId + logging + errors</text>
+
+  <path d="M230 193 L280 193" class="arrow" />
+  <path d="M450 193 L505 193" class="arrow" />
+  <path d="M620 241 L620 300" class="arrow" />
+  <path d="M620 372 L620 410" class="arrow" />
+  <path d="M365 221 L365 535" class="arrow dashed" />
+
+  <rect x="820" y="80" width="740" height="700" class="panel" />
+  <text x="1190" y="116" text-anchor="middle" class="subtitle">LangChain-Adopting Orchestration (Current)</text>
+
+  <rect x="860" y="165" width="120" height="56" class="box" />
+  <text x="920" y="198" text-anchor="middle" class="label">Client</text>
+
+  <rect x="1010" y="165" width="190" height="56" class="box api" />
+  <text x="1105" y="198" text-anchor="middle" class="label">API Layer</text>
+
+  <rect x="1230" y="145" width="295" height="96" class="box orch" />
+  <text x="1378" y="176" text-anchor="middle" class="label">Orchestration Layer</text>
+  <text x="1378" y="197" text-anchor="middle" class="small">RunnableSequence / RunnableParallel</text>
+  <text x="1378" y="216" text-anchor="middle" class="small">RRF merge + fallback flow</text>
+
+  <rect x="1230" y="300" width="295" height="88" class="box repo" />
+  <text x="1378" y="332" text-anchor="middle" class="label">Retrieval Layer</text>
+  <text x="1378" y="353" text-anchor="middle" class="small">BM25 + Vector repositories</text>
+
+  <rect x="1230" y="430" width="295" height="88" class="box prov" />
+  <text x="1378" y="462" text-anchor="middle" class="label">Provider Adapter Layer</text>
+  <text x="1378" y="483" text-anchor="middle" class="small">Mistral embed + Groq rerank/summarize</text>
+
+  <rect x="950" y="570" width="420" height="110" class="box gov" />
+  <text x="1160" y="605" text-anchor="middle" class="label">Governance Layer</text>
+  <text x="1160" y="627" text-anchor="middle" class="small">X-Request-ID, structured logs, policy, component status</text>
+
+  <path d="M980 193 L1010 193" class="arrow" />
+  <path d="M1200 193 L1230 193" class="arrow" />
+  <path d="M1378 241 L1378 300" class="arrow" />
+  <path d="M1378 388 L1378 430" class="arrow" />
+  <path d="M1230 205 C1160 255,1120 460,1130 570" class="arrow dashed" />
+  <path d="M1105 221 C1105 330,1060 470,1060 570" class="arrow dashed" />
+
+  <text x="80" y="745" class="small">Note: Legacy model centralizes orchestration in one service boundary.</text>
+  <text x="860" y="745" class="small">Note: Current model externalizes orchestration into explicit LangChain runnable stages and governance contracts.</text>
+</svg>

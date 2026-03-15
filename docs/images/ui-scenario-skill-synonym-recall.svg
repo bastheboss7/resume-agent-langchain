@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <rect width="1200" height="720" fill="#f8fafc"/>
+  <text x="40" y="50" font-family="Arial" font-size="28" font-weight="700" fill="#0f172a">UI-MS3-002 Skill Synonym Recall - Side-by-side Comparison</text>
+
+  <rect x="40" y="90" width="540" height="560" rx="8" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="60" y="130" font-family="Arial" font-size="20" font-weight="700" fill="#3730a3">Query A</text>
+  <text x="60" y="160" font-family="Arial" font-size="16" fill="#3730a3">"node backend engineer"</text>
+  <rect x="60" y="190" width="500" height="420" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="80" y="230" font-family="Arial" font-size="16" fill="#334155">Top results list A</text>
+
+  <rect x="620" y="90" width="540" height="560" rx="8" fill="#ecfdf5" stroke="#16a34a"/>
+  <text x="640" y="130" font-family="Arial" font-size="20" font-weight="700" fill="#166534">Query B</text>
+  <text x="640" y="160" font-family="Arial" font-size="16" fill="#166534">"javascript server-side developer"</text>
+  <rect x="640" y="190" width="500" height="420" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="660" y="230" font-family="Arial" font-size="16" fill="#334155">Top results list B</text>
+
+  <rect x="390" y="665" width="420" height="35" rx="6" fill="#fde68a" stroke="#d97706"/>
+  <text x="405" y="688" font-family="Arial" font-size="15" fill="#92400e">Expected: meaningful overlap/equivalent relevance across A and B</text>
+
+  <text x="40" y="705" font-family="Arial" font-size="14" fill="#334155">Figure UI-3: Reference visual for semantic recall comparison</text>
+</svg>
